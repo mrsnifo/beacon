@@ -2,7 +2,7 @@ import logging
 from typing import Any
 from enum import Enum
 
-__all__ = ('MISSING', 'setup_logging')
+__all__ = ('MISSING',)
 
 
 class _MissingSentinel:
