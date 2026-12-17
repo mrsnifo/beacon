@@ -23,6 +23,8 @@ DEALINGS IN THE SOFTWARE.
 """
 
 from __future__ import annotations
+
+from robyn.logger import logger
 from .session import Session
 from .engine import Engine
 
@@ -38,14 +40,17 @@ class Database:
     echo: bool, default=False
         Enable SQL query logging.
     """
+
     __slots__ = ('engine', 'session')
 
     def __init__(self, database_url: str, echo: bool = False) -> None:
         self.engine = Engine(database_url, echo=echo)
         self.session = Session(self.engine)
+        logger.info("Database initialized.")
 
     async def dispose(self) -> None:
         await self.engine.dispose()
+        logger.info("Database engine disposed.")
 
     def __repr__(self) -> str:
         return (

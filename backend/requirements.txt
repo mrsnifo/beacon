@@ -1,0 +1,4 @@
+robyn==0.88.0
+sqlalchemy[asyncio]==2.1.10
+psycopg[binary]==3.3.10
+pydantic-settings==2.16.4

@@ -25,6 +25,7 @@ DEALINGS IN THE SOFTWARE.
 from __future__ import annotations
 
 from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
+from robyn.logger import logger
 
 
 class Engine:
@@ -46,9 +47,11 @@ class Engine:
             database_url,
             echo=echo,
         )
+        logger.info("Database engine initialized.")
 
     async def dispose(self) -> None:
         await self.engine.dispose()
+        logger.info("Database engine disposed.")
 
     def __repr__(self) -> str:
         return f"{self.__class__.__name__}(engine={self.engine!r})"

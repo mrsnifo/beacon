@@ -22,7 +22,10 @@ FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 """
 
+from __future__ import annotations
+
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
+from robyn.logger import logger
 from .engine import Engine
 
 
@@ -44,6 +47,7 @@ class Session(async_sessionmaker):
             class_=AsyncSession,
             expire_on_commit=False,
         )
+        logger.info("Database session initialized.")
 
     def __repr__(self) -> str:
         return f"{self.__class__.__name__}({super().__repr__()})"
